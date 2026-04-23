@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Tetris 霓虹俄羅斯方塊</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <!-- 左側面板：分數、行數、等級 -->
+        <div class="sidebar left-sidebar">
+            <div class="panel">
+                <h2>分數 SCORE</h2>
+                <p id="score">0</p>
+            </div>
+            <div class="panel">
+                <h2>行數 LINES</h2>
+                <p id="lines">0</p>
+            </div>
+            <div class="panel">
+                <h2>等級 LEVEL</h2>
+                <p id="level">1</p>
+            </div>
+        </div>
+        
+        <!-- 中央區域：主要遊戲畫布 -->
+        <div class="main-screen">
+            <div class="canvas-container">
+                <canvas id="game-canvas" width="300" height="600"></canvas>
+                <div id="game-over-screen" class="overlay hidden">
+                    <h2>GAME OVER</h2>
+                    <p>最後得分: <span id="final-score">0</span></p>
+                    <button id="restart-btn">重新開始</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 右側面板：預覽區塊與控制說明 -->
+        <div class="sidebar right-sidebar">
+            <div class="panel preview-panel">
+                <h2>下一個 NEXT</h2>
+                <canvas id="preview-canvas" width="120" height="120"></canvas>
+            </div>
+            <div class="panel controls-panel">
+                <h2>操作說明</h2>
+                <ul>
+                    <li><span>← / →</span>左右移動</li>
+                    <li><span>↓</span>軟下落</li>
+                    <li><span>Space</span>直接下落</li>
+                    <li><span>↑ / X</span>順時針旋轉</li>
+                    <li><span>Z</span>逆時針旋轉</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <script src="game.js"></script>
+</body>
+</html>
